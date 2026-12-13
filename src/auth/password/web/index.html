@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light" />
+    <title>تعيين كلمة مرور جديدة | DevSync</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/reset-password/styles.css" />
+    <script src="/reset-password/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="brand" aria-label="DevSync">
+        <span class="brand-mark" aria-hidden="true">D<span>.</span></span>
+        <span class="brand-name" dir="ltr"
+          >DevSync<span class="brand-dot">.</span></span
+        >
+      </div>
+
+      <section class="card" aria-labelledby="page-title">
+        <div class="content">
+          <div class="eyebrow">
+            <span class="small-dot" aria-hidden="true"></span> استعادة الحساب
+          </div>
+          <h1 id="page-title">تعيين كلمة مرور جديدة</h1>
+          <p class="intro" id="intro">
+            اختار كلمة مرور قوية، وارجع لحسابك بأمان.
+          </p>
+
+          <section
+            id="loading-panel"
+            class="state-panel"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <span class="spinner" aria-hidden="true"></span>
+            <p>جاري التحقق من رابط الاستعادة…</p>
+          </section>
+
+          <form id="reset-form" hidden novalidate>
+            <div
+              id="form-error"
+              class="notice error-notice"
+              role="alert"
+              hidden
+            ></div>
+            <div class="field">
+              <label for="new-password">كلمة المرور الجديدة</label>
+              <div class="password-control">
+                <input
+                  id="new-password"
+                  name="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  dir="ltr"
+                  required
+                  aria-describedby="password-rules password-error"
+                />
+                <button
+                  type="button"
+                  class="visibility"
+                  data-toggle="new-password"
+                  aria-label="إظهار كلمة المرور الجديدة"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <p id="password-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div
+              id="password-rules"
+              class="rules"
+              aria-label="متطلبات كلمة المرور"
+            >
+              <div class="rules-heading">كلمة المرور لازم تحتوي على:</div>
+              <ul>
+                <li data-rule="length">
+                  <span class="rule-dot" aria-hidden="true"></span> 8 أحرف على
+                  الأقل
+                </li>
+                <li data-rule="uppercase">
+                  <span class="rule-dot" aria-hidden="true"></span> حرف إنجليزي
+                  كبير <span dir="ltr">A–Z</span>
+                </li>
+                <li data-rule="lowercase">
+                  <span class="rule-dot" aria-hidden="true"></span> حرف إنجليزي
+                  صغير <span dir="ltr">a–z</span>
+                </li>
+                <li data-rule="number">
+                  <span class="rule-dot" aria-hidden="true"></span> رقم واحد على
+                  الأقل
+                </li>
+              </ul>
+              <p class="limit-note">
+                اختار كلمة مرور مميزة، وتجنّب استخدام معلوماتك الشخصية.
+              </p>
+            </div>
+
+            <div class="field confirm-field">
+              <label for="confirm-password">تأكيد كلمة المرور الجديدة</label>
+              <div class="password-control">
+                <input
+                  id="confirm-password"
+                  name="confirmNewPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  dir="ltr"
+                  required
+                  aria-describedby="confirm-error"
+                />
+                <button
+                  type="button"
+                  class="visibility"
+                  data-toggle="confirm-password"
+                  aria-label="إظهار تأكيد كلمة المرور"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <p id="confirm-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <button id="save-button" type="submit" class="primary-button">
+              <span class="button-label">حفظ كلمة المرور الجديدة</span>
+              <span
+                class="spinner button-spinner"
+                aria-hidden="true"
+                hidden
+              ></span>
+              <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 12H5m6-6-6 6 6 6" />
+              </svg>
+            </button>
+            <p class="form-footnote">
+              بعد التغيير، سجّل الدخول من التطبيق بكلمة المرور الجديدة.
+            </p>
+          </form>
+
+          <section
+            id="success-panel"
+            class="result-panel"
+            tabindex="-1"
+            aria-live="polite"
+            hidden
+          >
+            <span class="result-icon success-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg
+            ></span>
+            <h2>تم تغيير كلمة المرور بنجاح</h2>
+            <p>حسابك جاهز. ارجع للتطبيق وسجّل الدخول بكلمة المرور الجديدة.</p>
+            <div class="success-note">
+              تم إنهاء الجلسات السابقة لحماية حسابك.
+            </div>
+          </section>
+
+          <section id="invalid-panel" class="result-panel" tabindex="-1" hidden>
+            <span class="result-icon expired-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" /></svg
+            ></span>
+            <h2>الرابط غير صالح أو انتهت صلاحيته</h2>
+            <p>
+              ممكن يكون الرابط اتستخدم قبل كده. اكتب إيميلك عشان تطلب رسالة
+              استعادة جديدة.
+            </p>
+            <form id="recovery-form" class="recovery-form" novalidate>
+              <div class="field">
+                <label for="recovery-email">البريد الإلكتروني</label>
+                <input
+                  id="recovery-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  dir="ltr"
+                  required
+                  aria-describedby="recovery-error"
+                  placeholder="you@example.com"
+                />
+                <p
+                  id="recovery-error"
+                  class="field-error"
+                  aria-live="polite"
+                ></p>
+              </div>
+              <button id="recovery-button" type="submit" class="primary-button">
+                <span class="button-label">إرسال رابط جديد</span>
+                <span
+                  class="spinner button-spinner"
+                  aria-hidden="true"
+                  hidden
+                ></span>
+              </button>
+            </form>
+            <div
+              id="recovery-message"
+              class="notice success-notice"
+              role="status"
+              hidden
+            ></div>
+          </section>
+
+          <section id="retry-panel" class="result-panel" tabindex="-1" hidden>
+            <h2>تعذّر الاتصال بالخدمة</h2>
+            <p>اتأكد من اتصالك بالإنترنت، وحاول التحقق من الرابط مرة تانية.</p>
+            <button id="retry-button" type="button" class="primary-button">
+              إعادة المحاولة
+            </button>
+          </section>
+          <noscript
+            ><p class="notice error-notice">
+              يرجى تفعيل JavaScript لاستخدام صفحة تغيير كلمة المرور.
+            </p></noscript
+          >
+        </div>
+
+        <aside class="visual-panel" aria-label="معلومات استعادة الحساب">
+          <div class="panel-top">
+            <span class="live-indicator" aria-hidden="true"></span
+            ><span dir="ltr">ACCOUNT RECOVERY</span>
+          </div>
+          <div class="lock-illustration" aria-hidden="true">
+            <span class="orbit orbit-one"></span
+            ><span class="orbit orbit-two"></span>
+            <span class="lock-tile"
+              ><svg viewBox="0 0 64 64">
+                <path d="M20 29v-9a12 12 0 0 1 24 0v9" />
+                <rect x="13" y="27" width="38" height="29" rx="8" />
+                <circle cx="32" cy="40" r="3" />
+                <path d="M32 43v5" /></svg
+            ></span>
+            <span class="mini-tile mini-one">✦</span
+            ><span class="mini-tile mini-two">•••</span>
+          </div>
+          <div class="panel-copy">
+            <span class="panel-kicker">أمان حسابك، أولًا</span>
+            <h2>خطوة واحدة<br />وترجع تكمّل.</h2>
+            <p>رابطك شخصي، صالح لمدة ساعة، ويُستخدم مرة واحدة فقط.</p>
+          </div>
+          <div class="panel-bottom">
+            <span class="mini-lock" aria-hidden="true">✓</span> مش محتاج تنسخ أي
+            كود أو رابط
+          </div>
+        </aside>
+      </section>
+      <footer>
+        © <span id="year">2026</span> <span dir="ltr">DevSync</span>
+        <span class="footer-dot">·</span> استعادة حسابك بأمان
+      </footer>
+    </main>
+  </body>
+</html>

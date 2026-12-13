@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyAnonymousChatReferences",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::REPLACE_BUCKET/REPLACE_APPLICATION/private/chat/*",
+      "Condition": { "StringNotEquals": { "aws:PrincipalArn": "REPLACE_BACKEND_PRINCIPAL_ARN" } }
+    }
+  ]
+}
