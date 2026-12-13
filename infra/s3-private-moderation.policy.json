@@ -1,0 +1,12 @@
+{
+  "Sid": "DenyUntrustedModerationEvidenceReads",
+  "Effect": "Deny",
+  "Principal": "*",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::REPLACE_BUCKET/REPLACE_AWS_APPLICATION/private/moderation/*",
+  "Condition": {
+    "ArnNotEquals": {
+      "aws:PrincipalArn": "REPLACE_BACKEND_IAM_ROLE_OR_USER_ARN"
+    }
+  }
+}
